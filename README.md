@@ -1,6 +1,6 @@
 # GE Appliance Card for Home Assistant
 
-[![Validate](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-ge-appliance-card)](https://github.com/spikey1965/ha-ge-appliance-card/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+[![Validate](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-ge-appliance-card?include_prereleases)](https://github.com/spikey1965/ha-ge-appliance-card/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
 A washer, tumble dryer and washer dryer card for **GE Appliances** machines (**GE, GE Profile, Café**) that use the
 [GE Home (SmartHQ)](https://github.com/simbaja/ha_gehome) integration.
