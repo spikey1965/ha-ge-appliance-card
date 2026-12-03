@@ -2,13 +2,13 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Validate](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-ge-appliance-card?include_prereleases)](https://github.com/spikey1965/ha-ge-appliance-card/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
-A washer, tumble dryer and washer dryer card for **GE Appliances** machines (**GE, GE Profile, Café**) that use the
-[GE Home (SmartHQ)](https://github.com/simbaja/ha_gehome) integration.
+A washer, tumble dryer and washer dryer card for **GE Appliances** machines (**GE, GE Profile, Café**) that use the [GE Home (SmartHQ)](https://github.com/simbaja/ha_gehome) integration. The machine is drawn on the card with a progress ring round the door, the time left on its display, and the laundry turning while it runs. When Remote Enable is on, you can start the cycle you chose on the machine from the card.
 
-📖 **Full guide with screenshots and a live demo:** [GE washer and dryer card for Home Assistant](https://mymediabuild.uk/home-assistant-ge-washer-dryer-card/)
+📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-ge-washer-dryer-card/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
 
-The machine is drawn on the card with a progress ring round the door, the time left on its display, and the
-laundry turning while it runs. When Remote Enable is on, you can start the cycle you chose on the machine from the card.
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-ge-appliance-card&category=plugin)
+
+![Washer running](images/running.png)
 
 > **Beta.** The GE support was written by [@kedube](https://github.com/kedube), and the card is tested against
 > simulated states. If you try it, please [open an issue](../../issues) with your model and what you see.
@@ -17,9 +17,7 @@ laundry turning while it runs. When Remote Enable is on, you can start the cycle
 Sister card of the [hOn washer & dryer card](https://github.com/spikey1965/ha-hon-appliance-card) (Haier, Candy, Hoover),
 the [Candy card](https://github.com/spikey1965/ha-candy-appliance-card) and the [Miele card](https://github.com/spikey1965/ha-miele-appliance-card).
 
-![Washer running](images/running.png)
-
-## What it shows
+## What it does
 
 - Status: Off, Ready, Scheduled (delayed start), Running with the phase (Filling, Washing, Rinse, Spin, Drying, Cooldown ...), Paused, Finished
 - Time left on the machine's display, the end time, and a progress ring round the door
@@ -59,7 +57,7 @@ The soil, options, SmartDispense, dryer-sheet and energy rows only show when you
 - Energy and water need GE Home 2026.6 or newer, and a machine that reports them. Many don't.
 - No cycle count, because GE doesn't report one.
 
-## Requirements
+## What you need
 
 - Your washer and/or dryer in the **SmartHQ** app on your phone.
 - **[GE Home (SmartHQ)](https://github.com/simbaja/ha_gehome)** version 2025.12 or newer. Add it with **Add from link** in Marketplace (a custom repository in HACS before 2026.11). Restart Home
@@ -79,12 +77,14 @@ The first time you use Marketplace, tick **I understand the risks and agree** an
 
 **On a version older than 2026.11?** Marketplace is still called HACS there. Use **Download** in place of Install and **⋮ → Custom repositories** in place of Add from link.
 
-**Manual:** copy `ge-appliance-card.js` to `/config/www/`, then add a dashboard resource
+### By hand
+
+copy `ge-appliance-card.js` to `/config/www/`, then add a dashboard resource
 (Settings → Dashboards → ⋮ → Resources): `/local/ge-appliance-card.js?v=0.2.0`, type **JavaScript module**.
 
 It can sit alongside the hOn card. They use different card names.
 
-## Use
+## Add the card
 
 ```yaml
 type: custom:ge-appliance-card
