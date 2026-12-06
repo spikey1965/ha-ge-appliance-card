@@ -2,9 +2,9 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Validate](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-ge-appliance-card/actions/workflows/validate.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-ge-appliance-card?include_prereleases)](https://github.com/spikey1965/ha-ge-appliance-card/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
-A washer, tumble dryer and washer dryer card for **GE Appliances** machines (**GE, GE Profile, Café**) that use the [GE Home (SmartHQ)](https://github.com/simbaja/ha_gehome) integration. The machine is drawn on the card with a progress ring round the door, the time left on its display, and the laundry turning while it runs. When Remote Enable is on, you can start the cycle you chose on the machine from the card.
+A washer, tumble dryer and washer dryer card for GE Appliances machines (GE, GE Profile, Café) that use the [GE Home (SmartHQ)](https://github.com/simbaja/ha_gehome) integration. The machine is drawn on the card with a progress ring round the door, the time left on its display, and the laundry turning while it runs. When Remote Enable is on, you can start the cycle you chose on the machine from the card.
 
-📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-ge-washer-dryer-card/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+[Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-ge-washer-dryer-card/) · [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-ge-appliance-card&category=plugin)
 
@@ -12,7 +12,7 @@ A washer, tumble dryer and washer dryer card for **GE Appliances** machines (**G
 
 > **Beta.** The GE support was written by [@kedube](https://github.com/kedube), and the card is tested against
 > simulated states. If you try it, please [open an issue](../../issues) with your model and what you see.
-> That's how it gets out of beta.
+> Reports like that are how it gets out of beta.
 
 Sister card of the [hOn washer & dryer card](https://github.com/spikey1965/ha-hon-appliance-card) (Haier, Candy, Hoover),
 the [Candy card](https://github.com/spikey1965/ha-candy-appliance-card) and the [Miele card](https://github.com/spikey1965/ha-miele-appliance-card).
@@ -24,17 +24,17 @@ the [Candy card](https://github.com/spikey1965/ha-candy-appliance-card) and the 
 - The cycle, plus wash temperature and spin, soil and rinse (washer) or heat and dryness (dryer)
 - The options chosen for the cycle, when any are on: Steam, Prewash, TimeSaver, TumbleCare (washer) or Extended Tumble,
   EcoDry, WasherLink (dryer)
-- **SmartDispense:** the loads of detergent left, on the dispenser drawer. It turns amber when GE says the tank is low.
+- SmartDispense: the loads of detergent left, on the dispenser drawer. It turns amber when GE says the tank is low.
 - Dryer sheets left, for dryers that report them
 - The door swings open when you open it. Paused mid-cycle you see the laundry in the drum; once the cycle's finished,
   the drum's empty.
 - The washer's door lock (if your machine has one) and Remote Enable
-- Warnings above the machine for a **blocked vent** (dryer), a **drain timeout** (washer) and **low detergent**
-- **Laundry waiting:** after a cycle, if the door hasn't been opened, the laundry stays in the window with how long
+- Warnings above the machine for a blocked vent (dryer), a drain timeout (washer) and low detergent
+- Laundry waiting: after a cycle, if the door hasn't been opened, the laundry stays in the window with how long
   it's waited, and the card says "Laundry waiting" until you open the door
-- **Energy and water used** by the cycle (and gas, for a gas dryer), so far while it runs and for the cycle it's just
-  finished. Litres or gallons, following Home Assistant's unit system.
-- **Washer dryers** (`appliance: combo`): blue with water while it washes, orange with heat while it dries, with the
+- Energy and water used by the cycle (and gas, for a gas dryer), so far while it runs and for the cycle it's just
+  finished. It shows litres or gallons, following Home Assistant's unit system.
+- Washer dryers (`appliance: combo`): blue with water while it washes, orange with heat while it dries, with the
   washing or drying settings for what it's doing
 - A **Start** button for the cycle chosen on the machine. It asks before starting.
 
@@ -55,7 +55,7 @@ The soil, options, SmartDispense, dryer-sheet and energy rows only show when you
   `resource_cumulative_...` sensors for the other. After Home Assistant restarts, the door looks as if it's just
   changed, so a load that was already waiting isn't flagged.
 - Energy and water need GE Home 2026.6 or newer, and a machine that reports them. Many don't.
-- No cycle count, because GE doesn't report one.
+- There's no cycle count, because GE doesn't report one.
 
 ## What you need
 
@@ -75,11 +75,11 @@ Because it's a beta, Marketplace shows a short code such as `f5fa069` instead of
 
 The first time you use Marketplace, tick **I understand the risks and agree** and click **Continue**.
 
-**On a version older than 2026.11?** Marketplace is still called HACS there. Use **Download** in place of Install and **⋮ → Custom repositories** in place of Add from link.
+On a version older than 2026.11, Marketplace is still called HACS. Use **Download** in place of Install and **⋮ → Custom repositories** in place of Add from link.
 
 ### By hand
 
-copy `ge-appliance-card.js` to `/config/www/`, then add a dashboard resource
+Copy `ge-appliance-card.js` to `/config/www/`, then add a dashboard resource
 (Settings → Dashboards → ⋮ → Resources): `/local/ge-appliance-card.js?v=0.2.0`, type **JavaScript module**.
 
 It can sit alongside the hOn card. They use different card names.
@@ -207,8 +207,8 @@ actions:
 
 ## Thanks
 
-GE support written by **[@kedube](https://github.com/kedube)**. Thanks to **simbaja** for the GE Home integration.
-Card by [My Media Build](https://mymediabuild.uk). If you find it useful, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) ☕ (no pressure).
+GE support written by [@kedube](https://github.com/kedube). Thanks to simbaja for the GE Home integration.
+Card by [My Media Build](https://mymediabuild.uk). If you find it useful, you can [buy me a coffee](https://buymeacoffee.com/bobgreggr) (no pressure).
 
 ## Licence
 
