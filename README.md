@@ -212,4 +212,4 @@ Card by [My Media Build](https://mymediabuild.uk). If you find it useful, you ca
 
 ## Licence
 
-MIT. Not affiliated with or endorsed by GE Appliances, Haier or SmartHQ.
+GPL-3.0-or-later, see [LICENSE](LICENSE). Copyright (C) 2026 My Media Build. Up to and including v0.2.0 it was released under the MIT licence. Code contributed while it was MIT, including other people's pull requests, stays under that licence; its notice is in [NOTICE.md](NOTICE.md). Not affiliated with or endorsed by GE Appliances, Haier or SmartHQ.

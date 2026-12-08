@@ -1,7 +1,7 @@
 // GE Appliances card for Home Assistant - washer, tumble dryer and washer dryer (GE, GE Profile, Café, Haier US) via the
 // GE Home (SmartHQ) integration, github.com/simbaja/ha_gehome.
 // By My Media Build: https://mymediabuild.uk  - sister card of the hOn washer/dryer card (github.com/spikey1965/ha-hon-appliance-card)
-// GE support written by kedube (github.com/kedube). Free and open source, MIT licence.
+// GE support written by kedube (github.com/kedube). Free and open source, GPL-3.0-or-later licence (contributions made while it was MIT stay under MIT, see NOTICE.md).
 // If it's useful, you can buy me a coffee: https://buymeacoffee.com/bobgreggr
 //
 //   type: custom:ge-appliance-card        the machine, with a progress ring round the door, the time on its display,
