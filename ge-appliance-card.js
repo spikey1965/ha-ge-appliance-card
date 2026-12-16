@@ -31,7 +31,8 @@
 //   images: /local/myimg/                 optional: your own washer.svg, dryer.svg and laundry-drum.webp (with your own
 //                                         photo pictures the door doesn't open, as it's part of the picture)
 //   hide: [soil, options, detergent]      what to leave out: soil, options, detergent (and its low warning), sheets,
-//                                         usage (energy and water used), waiting (laundry waiting)
+//                                         usage (energy and water used), waiting (laundry waiting), estimate (the
+//                                         chosen cycle's length on the display while it's ready: --:-- instead)
 // BETA: tested against simulated states; please report how it works on your machine.
 
 
@@ -568,8 +569,10 @@ class GeApplianceCard extends HTMLElement {
     if (t.done) pct = 100;
     else if (t.on && !isNaN(t.start) && !isNaN(t.end) && t.end > t.start) pct = Math.min(100, Math.max(0, (now - t.start) / (t.end - t.start) * 100));
     const bar = r.getElementById("bar"); bar.style.strokeDashoffset = String(100 - pct); bar.style.opacity = pct > 0 ? 1 : 0;
-    // switched on but not started: show the chosen cycle's length, like the machine does
-    r.getElementById("lcd").textContent = (t.on || t.ready) && !isNaN(left) ? fmt(t.ready ? Math.round(left / 60) * 60 : left)
+    // switched on but not started: show the chosen cycle's length, like the machine does. Some machines report Ready
+    // (Standby) for days after a cycle, so it can be hidden (hide: [estimate]) and the display shows --:-- instead
+    const est = t.ready && !this._config.hide.includes("estimate");
+    r.getElementById("lcd").textContent = (t.on || est) && !isNaN(left) ? fmt(est ? Math.round(left / 60) * 60 : left)
       : t.done ? "End" : "--:--";
     r.getElementById("lcdS").textContent = t.on ? (isNaN(t.start) ? "" : `${Math.round(pct)}%`) : t.ready ? "Ready" : "";
     if (!isNaN(t.wait)) r.getElementById("phase").textContent = `Waiting ${ago(Date.now() - t.wait)}`.trim();
@@ -629,7 +632,8 @@ class GeApplianceCardEditor extends HTMLElement {
       { name: "", type: "grid", schema: [{ name: "style", selector: choices({ drawn: "Drawn", photo: "Detailed (photo)" }) },
         { name: "finish", selector: choices({ white: "White", graphite: "Graphite", black: "Black" }) }] },
       { name: "hide", selector: { select: { multiple: true, mode: "list", options: [["soil", "Soil and rinse"], ["options", "Options"],
-        ["detergent", "SmartDispense detergent"], ["sheets", "Dryer sheets"], ["usage", "Energy and water used"], ["waiting", "Laundry waiting"]]
+        ["detergent", "SmartDispense detergent"], ["sheets", "Dryer sheets"], ["usage", "Energy and water used"], ["waiting", "Laundry waiting"],
+        ["estimate", "Cycle length while ready"]]
         .map(([value, label]) => ({ value, label })) } } },
       { name: "", type: "grid", schema: [{ name: "max_width", selector: { text: {} } }, { name: "images", selector: { text: {} } }] },
     ];

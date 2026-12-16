@@ -129,7 +129,7 @@ entity: gd987654
 | `finish` | `white` | machine colour: `white`, `graphite` or `black` |
 | `max_width` | `440px` | |
 | `images` | built in | a folder with your own `washer.svg`, `dryer.svg` and `laundry-drum.webp`. With your own pictures and `style: photo` the door doesn't swing open, because it's part of your picture. |
-| `hide` | none | what to leave out: `soil`, `options`, `detergent` (also stops the low detergent warning), `sheets`, `usage` (energy and water used) and `waiting` (laundry waiting), e.g. `hide: [detergent]` if you don't use SmartDispense |
+| `hide` | none | what to leave out: `soil`, `options`, `detergent` (also stops the low detergent warning), `sheets`, `usage` (energy and water used), `waiting` (laundry waiting) and `estimate` (the chosen cycle's length on the display while the machine is ready: it shows `--:--` instead), e.g. `hide: [detergent]` if you don't use SmartDispense |
 
 ![Dryer cooling down, photo style in graphite](images/dryer.png)
 
@@ -202,6 +202,8 @@ actions:
   `resource_cumulative`), or they're excluded from the recorder, so their history isn't there.
 - **"Laundry waiting" when it isn't:** the card follows the door sensor; if the door was opened while Home Assistant
   was down, the card can't know. Open and close the door, or add `waiting` to `hide`.
+- **A time on the display while nothing's running:** in Ready (Standby) the display shows the chosen cycle's length,
+  as the machine does. Some machines report Standby for days after a cycle; add `estimate` to `hide` to show `--:--`.
 - **Something else looks wrong:** please open an issue with your model and a screenshot of Developer Tools → States
   filtered for `laundry`.
 
