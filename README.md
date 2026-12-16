@@ -80,7 +80,7 @@ On a version older than 2026.11, Marketplace is still called HACS. Use **Downloa
 ### By hand
 
 Copy `ge-appliance-card.js` to `/config/www/`, then add a dashboard resource
-(Settings → Dashboards → ⋮ → Resources): `/local/ge-appliance-card.js?v=0.2.0`, type **JavaScript module**.
+(Settings → Dashboards → ⋮ → Resources): `/local/ge-appliance-card.js?v=0.2.1`, type **JavaScript module**.
 
 It can sit alongside the hOn card. They use different card names.
 

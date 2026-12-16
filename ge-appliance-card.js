@@ -37,7 +37,7 @@
 
 
 
-const GE_CARD_VERSION = "0.2.0";
+const GE_CARD_VERSION = "0.2.1";
 
 // Built-in pictures (illustrations drawn for this card), so it's a single file that installs through HACS.
 const GE_IMG = {
